@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M-Mart Invoice</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+}
+
+.invoice-box {
+  max-width: 800px;
+  background: #fff;
+  margin: auto;
+  padding: 25px;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  border-radius: 8px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-section p {
+  margin: 4px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table, th, td {
+  border: 1px solid #ddd;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+th, td {
+  padding: 10px;
+}
+
+.total-box {
+  text-align: right;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.btn {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 20px;
+  border: none;
+  background: #FFD814;
+  border: 1px solid #FCD200;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #f4c900;
+}
+
+@media print {
+  .btn {
+    display: none;
+  }
+  body {
+    background: white;
+    margin: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="invoice-box">
+
+  <h2>📄 M-Mart Official Invoice</h2>
+
+  <div class="header-section">
+    <p><strong>Date:</strong> <span id="date"></span></p>
+    <p><strong>Invoice No:</strong> MM-<span id="inv"></span></p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sl. No</th>
+        <th>Item Name</th>
+        <th>Price (₹)</th>
+      </tr>
+    </thead>
+    <tbody id="bill-items"></tbody>
+  </table>
+
+  <div class="total-box" id="total-box"></div>
+
+  <button class="btn" onclick="window.print()">Download PDF / Print</button>
+
+</div>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const list = document.getElementById("bill-items");
+
+let subtotal = 0;
+let discountRate = 10;    // 10% discount
+let deliveryCharge = 49;  // Flat delivery charge
+let gstRate = 5;          // 5% GST
+
+if (cart.length === 0) {
+  list.innerHTML = "<tr><td colspan='3'>No Items</td></tr>";
+} else {
+  cart.forEach((item, index) => {
+    subtotal += item.price;
+    list.innerHTML += `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${item.name}</td>
+        <td>₹${item.price}</td>
+      </tr>
+    `;
+  });
+}
+
+// Apply discount
+let discountAmount = ((subtotal * discountRate) / 100).toFixed(2);
+
+// GST
+let gstAmount = ((subtotal * gstRate) / 100).toFixed(2);
+
+// Final Total
+let finalTotal = (
+  subtotal -
+  parseFloat(discountAmount) +
+  parseFloat(gstAmount) +
+  deliveryCharge
+).toFixed(2);
+
+document.getElementById("total-box").innerHTML = `
+  Subtotal: ₹${subtotal}<br>
+  Discount (${discountRate}%): -₹${discountAmount}<br>
+  GST (${gstRate}%): ₹${gstAmount}<br>
+  Delivery Charges: ₹${deliveryCharge}<br>
+  <hr>
+  Grand Total: <strong>₹${finalTotal}</strong>
+`;
+
+// Invoice number
+document.getElementById("inv").innerText =
+  Math.floor(Math.random() * 90000) + 10000;
+
+// Date
+document.getElementById("date").innerText =
+  new Date().toLocaleDateString();
+
+// Clear cart after printing
+window.onafterprint = () => {
+  localStorage.removeItem("cart");
+};
+</script>
+
+</body>
+</html>

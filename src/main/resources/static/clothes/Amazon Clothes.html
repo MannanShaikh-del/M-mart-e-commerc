@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="clothes.css">
+    <title>Clothes</title>
+</head>
+<body>
+    <header>
+    <div class="navbar">
+<div class="nav-logo border">
+<div class="logo"></div>
+</div>
+<div class="nav-add border">
+    <p class="add-first">Deliver to</p>
+    <div class="add-icon">
+        <i class="fa-solid fa-location-dot"></i>
+    <p class="add-second">india</p>
+    </div>
+</div>
+<div class="nav-search">
+      <select class="search-select">
+        <option>All</option>
+      </select>
+      <input placeholder="Search M-Mart" class="Search-input">
+      <div class="Search-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </div>
+
+<div class="nav-signin border">
+    <p><span>Hello,sign in</span></p>
+    <p class="nav-second">Account & Lists</p>
+</div>
+<div class="nav-return border">
+    <p><span>Returns</span></p>
+    <p class="nav-second">& Orders</p>
+</div>
+<div class="nav-cart border">
+    <i class="fa-solid fa-cart-shopping"></i>
+    Cart <span class="count">0</span>
+</div>
+    </div>
+    <div class="panel ">
+        <div class="panel-all border">
+            <i class="fa-solid fa-bars"></i>
+            All
+        </div>
+        <div class="panel-ops ">
+            <a href="todays deal/todaysdeal.html"><button class="btn">Today's Deal</button></a>
+                <a href="Customer service.html"><button class="btn">Customer service</button></a>
+                <a href="gift card/giftcard.html"><button class="btn">Gift Card</button></a>
+                <a href="beauty/bestseller.html"><button class="btn">Best Seller</button></a>
+          
+        </div>
+        <div class="panel-deals border ">
+            Shop Deals in Electronics
+        </div>
+    </div>
+</header>
+<div class="shop-section">
+    <div class="box1 box">
+        <div class="box-content"></div>
+        <h2>M-Mart Brand - Symbol</h2>
+        <div class="box-img" style="background-image: url('cl1.png');"></div>
+        <p>Men's Cotton Rich Solid Polo Tshirt | Collar Tshirts | Half Sleeves | Plain-Regular Fit </p>
+        <div class="Price"> ₹1000/-</div>
+       <center> <button class="add">Add to Cart</button></center>
+    </div>
+    <div class="box2 box">
+        <div class="box-content"></div>
+        <h2>ANNI DESIGNER</h2>
+        <div class="box-img" style="background-image: url('cl2.png');"></div>
+        <p>ANNI DESIGNER Women's Cotton Blend Floral Kurta with Pant</p>
+         <div class="Price"> ₹2000/-</div>
+        <center> <button class="add">Add to Cart</button></center>
+    </div>
+    <div class="box3 box">
+        <div class="box-content"></div>
+        <h2> Regular Fit Shirt for Men</h2>
+        <div class="box-img" style="background-image: url('cl3.png');"></div>
+        <p>Regular Fit Shirt for Men|| Men Stylish Regular Fit Shirt (Rib-Regular Fit Shirt)</p>
+        <div class="Price"> ₹800/-</div>
+        <center> <button class="add">Add to Cart</button></center>
+    </div>
+    <div class="box4 box">
+        <div class="box-content"></div>
+        <h2>BULLMER</h2>
+        <div class="box-img" style="background-image: url('hum.jpg');"></div>
+        <p>Trendy Clothing Set with Shirt & Pants Co-ords for Men</p>
+        <div class="Price"> ₹1300/-</div>
+        <center> <button class="add">Add to Cart</button></center>
+    </div>
+     <div class="box1 box">
+        <div class="box-content"></div>
+        <h2>Women Cotton</h2>
+        <div class="box-img" style="background-image: url('cl5.png');"></div>
+        <p>Nermosa Women Cotton Block Printed Kurta Pant With Dupatta</p>
+        <div class="Price"> ₹3000/-</div>
+        <center> <button class="add">Add to Cart</button></center>
+    </div>
+    <div class="box2 box">
+        <div class="box-content"></div>
+        <h2>ANNI DESIGNER</h2>
+        <div class="box-img" style="background-image: url('cl6.png');"></div>
+        <p>Women's Rayon Blend Solid Straight Kurta with Pant & Dupatta</p>
+        <div class="Price"> ₹1000/-</div>
+        <center> <button class="add">Add to Cart</button></center>
+    </div>
+    <div class="box3 box">
+        <div class="box-content"></div>
+        <h2>ANNI DESIGNER </h2>
+        <div class="box-img" style="background-image: url('cl7.png');"></div>
+        <p>Women's Rayon Blend Solid Straight Kurta with Pant & Dupatta</p>
+        <div class="Price"> ₹900/-</div>
+        <center> <button class="add">Add to Cart</button></center>
+    </div>
+    <div class="box4 box">
+        <div class="box-content"></div>
+        <h2>BULLMER  </h2>
+        <div class="box-img" style="background-image: url('cl8.png');"></div>
+        
+        <p>Regular Fit Shirt for Men|| Men Stylish Regular Fit Shirt (Rib-Regular Fit Shirt)</p>
+        <div class="Price"> ₹1500/-</div>
+        <center> <button class="add">Add to Cart</button></center>
+    </div>
+</div>
+<div id="cart-modal" class="hidden">
+    <h3>Items in Cart:</h3>
+    <ul id="cart-items"></ul>
+    <button onclick="closeCart()">Close</button>
+  </div>
+<footer>
+    <div class="foot-panel1">
+        Back to Top
+    </div>
+    <div class="foot-panel2">
+        <ul>
+            <p>Get to Know us</p>
+            <a>Careers</a>
+            <a>Blog</a>
+            <a>About M-Mart</a>
+        <a>Investor Relations </a>
+        <a>M-Mart Devices</a>
+        <a>M-Mart Science</a>
+        </ul>
+         <ul>
+            <p>Get to Know us</p>
+            <a>Careers</a>
+            <a>Blog</a>
+            <a>About M-Mart</a>
+        <a>Investor Relations </a>
+        <a>M-Mart Devices</a>
+        <a>M-Mart Science</a>
+        </ul>
+         <ul>
+            <p>Get to Know us</p>
+            <a>Careers</a>
+            <a>Blog</a>
+            <a>About M-Mart</a>
+        <a>Investor Relations </a>
+        <a>M-Mart Devices</a>
+        <a>M-Mart Science</a>
+        </ul>
+    </div>
+    <div class="foot-panel3">
+        <div class="logo"></div>
+    </div>
+    <div class="foot-panel4">
+        <div class="pages">
+            <a>conditions of use</a>
+            <a>Privacy Notice</a>
+            <a>Your ads Privacy</a>
+        </div>
+        <div class="copyright">
+            1996-2025, M-Mart.com, Inc. or its affiliates
+        </div>
+    </div>
+</footer>
+<script src="clothes.js"></script>
+</body>
+</html>

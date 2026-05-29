@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bags, Wallets & Luggage Deals</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background-color: #232f3e;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    /* 4 cards per row */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease-in-out;
+      position: relative;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #b12704;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .deal-tag {
+      color: #b12704;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+      margin: 4px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
+    .product-name {
+      font-size: 16px;
+      color: #232f3e;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧳 Bags, Wallets & Luggage Deals</h1>
+    <a href="todaysdeal.html">← Back to Home</a>
+  </header>
+
+  <main>
+    <div class="products">
+
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/719L9w2d-6L._AC_UL480_FMwebp_QL65_.jpg" alt="Travel Backpack">
+        <p class="deal-tag">Limited Time Deal</p>
+        <p class="price">₹1,599 <span class="old-price">₹2,899</span></p>
+        <p class="product-name">Skyline 40L Waterproof Travel Backpack</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">38% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61o3NqZ+13L._AC_UY327_FMwebp_QL65_.jpg" alt="Laptop Backpack">
+        <p class="deal-tag">Trending</p>
+        <p class="price">₹2,199 <span class="old-price">₹3,499</span></p>
+        <p class="product-name">Urban Trek Anti-Theft Laptop Backpack (USB Port)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">55% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61BoMUP-OsL._AC_UL480_FMwebp_QL65_.jpg" alt="School Bag">
+        <p class="deal-tag">Best Seller</p>
+        <p class="price">₹999 <span class="old-price">₹2,199</span></p>
+        <p class="product-name">Kids Lightweight School Backpack</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/614BvOY5ltL._AC_UL480_FMwebp_QL65_.jpg" alt="Women Handbag">
+        <p class="deal-tag">Hot Pick</p>
+        <p class="price">₹1,499 <span class="old-price">₹2,999</span></p>
+        <p class="product-name">Lavie Women's Leatherette Tote Handbag</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">60% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71xyC4IwL9L._AC_UL480_FMwebp_QL65_.jpg" alt="Women Sling Bag">
+        <p class="deal-tag">New Arrival</p>
+        <p class="price">₹799 <span class="old-price">₹1,999</span></p>
+        <p class="product-name">Caprese Women's Stylish Sling Bag</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/41nvckZ702L._AC_UL480_FMwebp_QL65_.jpg" alt="Leather Handbag">
+        <p class="deal-tag">Luxury Deal</p>
+        <p class="price">₹3,499 <span class="old-price">₹5,499</span></p>
+        <p class="product-name">Baggit Premium Leather Tote (Tan)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">40% off</span>
+        <img src="https://m.media-m-mart.com/images/I/7179McfR1TL._AC_UL480_FMwebp_QL65_.jpg" alt="Men Wallet">
+        <p class="deal-tag">Limited Deal</p>
+        <p class="price">₹599 <span class="old-price">₹999</span></p>
+        <p class="product-name">Urban Tribe RFID Protected Leather Wallet (Men)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/51UbfPPe6WL._AC_UL480_FMwebp_QL65_.jpg" alt="Women Wallet">
+        <p class="deal-tag">Best Seller</p>
+        <p class="price">₹749 <span class="old-price">₹1,499</span></p>
+        <p class="product-name">Women's Compact PU Leather Wallet (Pink)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">30% off</span>
+        <img src="https://m.media-m-mart.com/images/I/51FW5M0mpnL._AC_UL480_FMwebp_QL65_.jpg" alt="Suitcase Set">
+        <p class="deal-tag">Holiday Offer</p>
+        <p class="price">₹5,999 <span class="old-price">₹8,499</span></p>
+        <p class="product-name">American Tourister 3-Piece Hard Luggage Set</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">42% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71zakuo03KL._AC_UL480_FMwebp_QL65_.jpg" alt="Trolley Bag">
+        <p class="deal-tag">Hot Deal</p>
+        <p class="price">₹4,199 <span class="old-price">₹7,299</span></p>
+        <p class="product-name">Safari Polycarbonate Spinner Trolley (65L)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">55% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71zh65NrmgL._AC_UL480_FMwebp_QL65_.jpg" alt="Duffel Bag">
+        <p class="deal-tag">Trending Now</p>
+        <p class="price">₹1,199 <span class="old-price">₹2,699</span></p>
+        <p class="product-name">Wildcraft Foldable Duffel Travel Bag</p>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

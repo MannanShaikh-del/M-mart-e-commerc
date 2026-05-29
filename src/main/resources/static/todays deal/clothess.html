@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothing Deals</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #232f3e;
+      color: white;
+      padding: 18px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 26px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    main {
+      padding: 25px;
+    }
+
+    /* Grid layout: 4 per row */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s;
+      position: relative;
+      height: 390px; /* Slightly taller */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #b12704;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .price {
+      margin-top: 8px;
+      font-size: 19px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 15px;
+      margin-left: 6px;
+    }
+
+    .deal-tag {
+      color: #b12704;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .product-name {
+      margin-top: 6px;
+      font-size: 17px;
+      color: #232f3e;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fashion & Clothing Deals</h1>
+    <a href="todaysdeal.html">← Back to Home</a>
+  </header>
+
+  <main>
+    <div class="products">
+
+      <!-- Men's Section -->
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61DVYgm98TL._SY879_.jpg" alt="Men's Cotton Shirt">
+        <p class="deal-tag">Limited time deal</p>
+        <p class="price">₹799 <span class="old-price">₹1,599</span></p>
+        <p class="product-name">Men's Slim Fit Cotton Casual Shirt</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/812agaKq14L._SY879_.jpg" alt="Men Jeans">
+        <p class="deal-tag">Hot Deal</p>
+        <p class="price">₹1,299 <span class="old-price">₹2,399</span></p>
+        <p class="product-name">Men's Stretchable Blue Denim Jeans</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/5150hGdkqvL._SY879_.jpg" alt="Men Jacket">
+        <p class="deal-tag">Trending</p>
+        <p class="price">₹2,199 <span class="old-price">₹3,499</span></p>
+        <p class="product-name">Men's Winter Bomber Jacket (Black)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">60% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61EbiUi7r1L._SY879_.jpg" alt="Men T-Shirt">
+        <p class="deal-tag">Best Seller</p>
+        <p class="price">₹499 <span class="old-price">₹1,249</span></p>
+        <p class="product-name">Men's Cotton Graphic Printed T-Shirt</p>
+      </div>
+
+      <!-- Women's Section -->
+      <div class="card">
+        <span class="discount">40% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61fjDraG7lL.jpg" alt="Women Dress">
+        <p class="deal-tag">Limited Offer</p>
+        <p class="price">₹1,199 <span class="old-price">₹1,999</span></p>
+        <p class="product-name">Women's Floral Maxi Dress (Summer Collection)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">55% off</span>
+        <img src="https://m.media-m-mart.com/images/I/41ZQLZ01q5L.jpg" alt="Women Saree">
+        <p class="deal-tag">Festive Deal</p>
+        <p class="price">₹999 <span class="old-price">₹2,199</span></p>
+        <p class="product-name">Women's Silk Embroidered Saree</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">30% off</span>
+        <img src="https://m.media-m-mart.com/images/I/715OgXyABFL._SY879_.jpg" alt="Women Kurta">
+        <p class="deal-tag">New Arrival</p>
+        <p class="price">₹849 <span class="old-price">₹1,199</span></p>
+        <p class="product-name">Women's Cotton Straight Kurta Set</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">65% off</span>
+        <img src="https://m.media-m-mart.com/images/I/41IOw7jgYEL.jpg" alt="Women Jacket">
+        <p class="deal-tag">Hot Pick</p>
+        <p class="price">₹1,599 <span class="old-price">₹4,599</span></p>
+        <p class="product-name">Women's Faux Leather Jacket (Maroon)</p>
+      </div>
+
+      <!-- Kids Section -->
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/415WFGA92iL.jpg" alt="Kids Outfit">
+        <p class="deal-tag">Cute Collection</p>
+        <p class="price">₹699 <span class="old-price">₹1,399</span></p>
+        <p class="product-name">Kids Cotton Top & Shorts Set (2–5 Years)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">48% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61f+dbGbyXL._SY879_.jpg" alt="Kids Frock">
+        <p class="deal-tag">Adorable Deal</p>
+        <p class="price">₹899 <span class="old-price">₹1,699</span></p>
+        <p class="product-name">Girls Party Wear Frock (Pink)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61FRiXKf--L._SY879_.jpg" alt="Kids Hoodie">
+        <p class="deal-tag">Winter Offer</p>
+        <p class="price">₹999 <span class="old-price">₹1,549</span></p>
+        <p class="product-name">Boys Fleece Hoodie Sweatshirt</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">25% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71psV+NrbBL._SY695_.jpg" alt="Kids Shoes">
+        <p class="deal-tag">Limited Deal</p>
+        <p class="price">₹1,199 <span class="old-price">₹1,599</span></p>
+        <p class="product-name">Kids Running Shoes (Comfort Fit)</p>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

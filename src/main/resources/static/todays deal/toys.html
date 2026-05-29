@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toys & Games Deals</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #232f3e;
+      color: white;
+      padding: 18px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 26px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    main {
+      padding: 25px;
+    }
+
+    /* Grid layout */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s;
+      position: relative;
+      height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #b12704;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .price {
+      margin-top: 8px;
+      font-size: 19px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 15px;
+      margin-left: 6px;
+    }
+
+    .deal-tag {
+      color: #b12704;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .product-name {
+      margin-top: 6px;
+      font-size: 17px;
+      color: #232f3e;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Toys & Games Deals</h1>
+    <a href="todaysdeal.html">← Back to Home</a>
+  </header>
+
+  <main>
+    <div class="products">
+
+      <!-- Educational Toys -->
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/91kydhD836L._AC_UL480_FMwebp_QL65_.jpg" alt="Building Blocks">
+        <p class="deal-tag">Bestseller</p>
+        <p class="price">₹899 <span class="old-price">₹1,699</span></p>
+        <p class="product-name">Lego Classic Creative Bricks Building Set (500 pcs)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/81g77RSCzzL._AC_UL480_FMwebp_QL65_.jpg" alt="Puzzle Game">
+        <p class="deal-tag">Limited Time Deal</p>
+        <p class="price">₹499 <span class="old-price">₹999</span></p>
+        <p class="product-name">Skillmatics Brain Teasers & Puzzle Game</p>
+      </div>
+
+      <!-- Action Toys -->
+      <div class="card">
+        <span class="discount">30% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61WwVwknXBL._AC_UL480_FMwebp_QL65_.jpg" alt="Action Figure">
+        <p class="deal-tag">Collector’s Pick</p>
+        <p class="price">₹1,399 <span class="old-price">₹1,999</span></p>
+        <p class="product-name">Marvel Avengers Iron Man Action Figure (12-inch)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">55% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71v2-xJWg5L._AC_UL480_FMwebp_QL65_.jpg" alt="Remote Car">
+        <p class="deal-tag">Hot Deal</p>
+        <p class="price">₹1,299 <span class="old-price">₹2,899</span></p>
+        <p class="product-name">Rechargeable Remote Control Sports Car</p>
+      </div>
+
+      <!-- Creative Toys -->
+      <div class="card">
+        <span class="discount">40% off</span>
+        <img src="https://m.media-m-mart.com/images/I/81NDx8+J+jL._AC_UL480_FMwebp_QL65_.jpg" alt="Art Set">
+        <p class="deal-tag">New Arrival</p>
+        <p class="price">₹699 <span class="old-price">₹1,199</span></p>
+        <p class="product-name">Kids Complete 72-Piece Art & Craft Set</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">60% off</span>
+        <img src="https://m.media-m-mart.com/images/I/814jixUSP3L._AC_UL480_FMwebp_QL65_.jpg" alt="Clay Kit">
+        <p class="deal-tag">Creative Fun</p>
+        <p class="price">₹599 <span class="old-price">₹1,499</span></p>
+        <p class="product-name">Play-Doh 10 Color Modeling Clay Kit</p>
+      </div>
+
+      <!-- Outdoor Toys -->
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/81pgKnRou9L._AC_UL480_FMwebp_QL65_.jpg" alt="Football">
+        <p class="deal-tag">Sports Special</p>
+        <p class="price">₹999 <span class="old-price">₹1,499</span></p>
+        <p class="product-name">Nivia Storm Football (Size 5)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71GnzN-+xHL._AC_SX416_CB1169409_QL70_.jpg" alt="Scooter">
+        <p class="deal-tag">Outdoor Fun</p>
+        <p class="price">₹2,499 <span class="old-price">₹4,999</span></p>
+        <p class="product-name">Foldable Kick Scooter with LED Wheels</p>
+      </div>
+
+      <!-- Board Games -->
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/818p67YdM3L._AC_UL480_FMwebp_QL65_.jpg" alt="Board Game">
+        <p class="deal-tag">Family Favorite</p>
+        <p class="price">₹799 <span class="old-price">₹1,499</span></p>
+        <p class="product-name">Hasbro Monopoly Classic Edition Board Game</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">40% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71n61AtC+VL._AC_UL480_FMwebp_QL65_.jpg" alt="Card Game">
+        <p class="deal-tag">Party Essential</p>
+        <p class="price">₹299 <span class="old-price">₹499</span></p>
+        <p class="product-name">UNO Original Card Game</p>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

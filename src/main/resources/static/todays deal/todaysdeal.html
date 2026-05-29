@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-Mart Deals</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f2f2;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #232f3e;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    header h1 {
+      font-size: 20px;
+    }
+
+    header button {
+      background-color: #febd69;
+      border: none;
+      padding: 8px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* ✅ Bigger slicer (filter) box */
+    .slicer {
+      position: fixed;
+      top: 0;
+      left: -400px;
+      width: 360px;
+      height: 100%;
+      background-color: #fff;
+      box-shadow: 3px 0 12px rgba(0, 0, 0, 0.25);
+      padding: 25px;
+      overflow-y: auto;
+      transition: left 0.3s ease;
+      z-index: 15;
+    }
+
+    .slicer.open {
+      left: 0;
+    }
+
+    .slicer h2 {
+      font-size: 18px;
+      color: #232f3e;
+      border-bottom: 2px solid #febd69;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+    }
+
+    .slicer label, .slicer a {
+      display: block;
+      margin: 8px 0;
+      color: #333;
+      font-size: 18px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .slicer a:hover {
+      color: #b12704;
+      font-weight: bold;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 10;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    main {
+      padding: 25px;
+    }
+
+    /* ✅ Wider cards */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #b12704;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .price {
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    .deal-tag {
+      color: #b12704;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .product-name {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #232f3e;
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Today's Deals</h1>
+    <button id="filterBtn">☰ Filters</button>
+  </header>
+
+  <!-- ✅ Left Slicer -->
+  <div class="slicer" id="slicer">
+    <br><br><br><br><br>
+    <h2>Categories</h2>
+    <a href="clothess.html">👕 Cloth</a>
+    <a href="bag.html">👜 Bag</a>
+    <a href="baby.html">🧸 Baby Care</a>
+    <a href="beautyy.html">💄 Beauty Product</a>
+    <a href="toys.html">🎮 Toys</a>
+
+    <br><br>
+    <h2>Customer Reviews</h2>
+    <label><input type="radio" name="reviews" checked> All</label>
+    <label><input type="radio" name="reviews"> ⭐⭐⭐⭐ & up</label>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ✅ Product Rows -->
+  <main>
+    <div class="products">
+      <div class="card">
+        <span class="discount">9% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61OtOTTpzxL._SL1500_.jpg" alt="OnePlus Nord 5">
+        <p class="deal-tag">Limited time deal</p>
+        <p class="price">₹31,998 <span class="old-price">₹34,999</span></p>
+        <p class="product-name">OnePlus Nord 5 | Snapdragon 8s Gen 3</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">24% off</span>
+        <img src="https://m.media-m-mart.com/images/I/417odtnpERL._SY300_SX300_QL70_FMwebp_.jpg" alt="OnePlus Nord CE4">
+        <p class="deal-tag">Limited time deal</p>
+        <p class="price">₹18,999 <span class="old-price">₹24,999</span></p>
+        <p class="product-name">OnePlus Nord CE4 (Dark Chrome, 8GB RAM)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">19% off</span>
+        <img src="https://m.media-m-mart.com/images/I/41UC0ARSbRL._SY300_SX300_QL70_FMwebp_.jpg" alt="iQOO Neo 10R">
+        <p class="deal-tag">Limited time deal</p>
+        <p class="price">₹28,998 <span class="old-price">₹35,999</span></p>
+        <p class="product-name">iQOO Neo 10R 5G (Moonknight Titanium)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">19% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61ca566nQ0L._SX679_.jpg" alt="iQOO Z10 5G">
+        <p class="deal-tag">Limited time deal</p>
+        <p class="price">₹20,998 <span class="old-price">₹25,999</span></p>
+        <p class="product-name">iQOO Z10 5G (Silver, 8GB RAM)</p>
+      </div>
+    </div>
+  </main>
+
+ <main>     
+    <div class="products">       
+      <div class="card">         
+        <span class="discount">35% off</span>         
+        <img src="https://m.media-m-mart.com/images/I/81BTRVfsuFL._AC_UL480_FMwebp_QL65_.jpg" alt="Samsung Galaxy M15">         
+        <p class="deal-tag">Deal of the Day</p>         
+        <p class="price">₹12,999 <span class="old-price">₹19,999</span></p>         
+        <p class="product-name">Samsung Galaxy M15 5G (Blue, 6GB RAM)</p>       
+      </div>        
+      
+      <div class="card">         
+        <span class="discount">45% off</span>         
+        <img src="https://m.media-m-mart.com/images/I/41PvxdRyvBL._SY300_SX300_QL70_FMwebp_.jpg" alt="Redmi Pad SE">         
+        <p class="deal-tag">Hot deal</p>         
+        <p class="price">₹10,999 <span class="old-price">₹19,999</span></p>         
+        <p class="product-name">Redmi Pad SE 10.1" | Snapdragon 680</p>       
+      </div>        
+      
+      <div class="card">         
+        <span class="discount">27% off</span>         
+        <img src="https://m.media-m-mart.com/images/I/61Y8u2y5XOL._SX522_.jpg" alt="Fire-Boltt Phoenix Pro">         
+        <p class="deal-tag">Limited stock</p>         
+        <p class="price">₹1,999 <span class="old-price">₹2,749</span></p>         
+        <p class="product-name">Fire-Boltt Phoenix Pro Smartwatch (BT Calling)</p>       
+      </div>        
+      
+      <div class="card">         
+        <span class="discount">40% off</span>         
+        <img src="https://m.media-m-mart.com/images/I/31uM+yTKaZL._SY300_SX300_QL70_FMwebp_.jpg" alt="boAt Airdopes 141">         
+        <p class="deal-tag">Trending</p>         
+        <p class="price">₹1,199 <span class="old-price">₹1,999</span></p>         
+        <p class="product-name">boAt Airdopes 141 ANC True Wireless Earbuds</p>       
+      </div>        
+      
+           
+    </div>   
+  </main>    
+  
+  <!-- ✅ THIRD ROW (new products) -->   
+   <main>     
+    <div class="products">       
+    <div class="card">         
+      <span class="discount">50% off</span>         
+      <img src="https://m.media-m-mart.com/images/I/81hgjKwsdHL._SY450_.jpg" alt="Echo Dot 5th Gen">         
+      <p class="deal-tag">Alexa Deal</p>         
+      <p class="price">₹2,499 <span class="old-price">₹4,999</span></p>         
+      <p class="product-name">Echo Dot (5th Gen, Smart Speaker with Alexa)</p>       
+    </div>  
+
+    <div class="card">         
+      <span class="discount">42% off</span>         
+      <img src="https://m.media-m-mart.com/images/I/41OLK5di8gL._SY300_SX300_QL70_FMwebp_.jpg" alt="Kindle Paperwhite">         
+      <p class="deal-tag">Limited time deal</p>         
+      <p class="price">₹10,999 <span class="old-price">₹18,999</span></p>         
+      <p class="product-name">Kindle Paperwhite (8GB, 6.8" Display)</p>      
+     </div>        
+     
+     <div class="card">         
+      <span class="discount">22% off</span>         
+      <img src="https://m.media-m-mart.com/images/I/31aQAy2F1YL._SY300_SX300_QL70_FMwebp_.jpg" alt="Mi Robot Vacuum Mop-P">         
+      <p class="deal-tag">Top pick</p>         
+      <p class="price">₹19,999 <span class="old-price">₹25,999</span></p>         
+      <p class="product-name">Mi Robot Vacuum Mop-P with Smart Mapping</p>       
+    </div>        
+    
+    <div class="card">         
+      <span class="discount">33% off</span>         
+      <img src="https://m.media-m-mart.com/images/I/410Uiqgx4-L._SY879_.jpg" alt="Dyson V8">         
+      <p class="deal-tag">Premium Deal</p>         
+      <p class="price">₹29,999 <span class="old-price">₹44,900</span></p>         
+      <p class="product-name">Dyson V8 Cordless Vacuum Cleaner</p>       
+    </div>      
+          
+    </div>   
+  </main>   
+  
+   <!-- ✅ FOURTH ROW (new products) -->   
+   <main>     
+    <div class="products">       
+      <div class="card">         
+        <span class="discount">30% off</span>        
+         <img src="https://m.media-m-mart.com/images/I/41MeNLFu0LL._SY300_SX300_QL70_FMwebp_.jpg" alt="HP Laptop 15s">         
+         <p class="deal-tag">Deal of the Day</p>         
+         <p class="price">₹39,999 <span class="old-price">₹56,999</span></p>         
+         <p class="product-name">HP Laptop 15s | Ryzen 5 5500U | 16GB RAM, 512GB SSD</p>       
+        </div>        
+        
+        <div class="card">         
+          <span class="discount">25% off</span>         
+          <img src="https://m.media-m-mart.com/images/I/410Rx3PCiDL._SY300_SX300_QL70_FMwebp_.jpg" alt="Dell Inspiron 14">         
+          <p class="deal-tag">Hot Deal</p>         
+          <p class="price">₹47,999 <span class="old-price">₹63,999</span></p>        
+           <p class="product-name">Dell Inspiron 14 | Intel i5 13th Gen | 8GB RAM</p>       
+          </div>        
+          
+          <div class="card">        
+             <span class="discount">18% off</span>         
+             <img src="https://m.media-m-mart.com/images/I/41Qo2ArvgwL._SY300_SX300_QL70_FMwebp_.jpg" alt="ASUS TUF Gaming F15">         
+             <p class="deal-tag">Gaming Week Offer</p>         
+             <p class="price">₹68,999 <span class="old-price">₹84,999</span></p>         
+             <p class="product-name">ASUS TUF Gaming F15 | RTX 3050 | i5 12th Gen</p>       
+            </div>        
+            
+            <div class="card">        
+               <span class="discount">32% off</span>         
+               <img src="https://m.media-m-mart.com/images/I/41bc1sDf+pL._SX300_SY300_QL70_FMwebp_.jpg" alt="Lenovo IdeaPad Slim 3">         
+               <p class="deal-tag">Best Seller</p>         
+               <p class="price">₹36,999 <span class="old-price">₹54,999</span></p>         
+               <p class="product-name">Lenovo IdeaPad Slim 3 | Ryzen 5 | 15.6" FHD</p>      
+               </div>        
+               
+                  
+            </div>   
+          </main>    
+          
+          <!-- ✅ FIFTH ROW (new products) -->   
+           <main>     
+            <div class="products">       
+              <div class="card">         
+                <span class="discount">55% off</span>         
+                <img src="https://m.media-m-mart.com/images/I/81d2WyGlYUL._SX522_.jpg" alt="LG 55 inch Smart TV">        
+                 <p class="deal-tag">Festival Offer</p>         
+                 <p class="price">₹44,999 <span class="old-price">₹99,999</span></p>        
+                  <p class="product-name">LG 55" 4K Ultra HD Smart TV (WebOS, Alexa Built-in)</p>       
+                </div>        
+                <div class="card">         
+                  <span class="discount">48% off</span>         
+                  <img src="https://m.media-m-mart.com/images/I/810VrsrOCML._SX522_.jpg" alt="Samsung 43 inch TV">         
+                  <p class="deal-tag">Limited Stock</p>         
+                  <p class="price">₹27,999 <span class="old-price">₹53,999</span></p>         
+                  <p class="product-name">Samsung 43" Crystal 4K UHD Smart TV</p>      
+                 </div>        
+                 
+                 <div class="card">        
+                   <span class="discount">40% off</span>         
+                   <img src="https://m.media-m-mart.com/images/I/51LvO81K48L._SX300_SY300_QL70_FMwebp_.jpg" alt="Sony Bravia 50 inch TV">         
+                   <p class="deal-tag">Premium Pick</p>        
+                    <p class="price">₹54,999 <span class="old-price">₹91,999</span></p>        
+                     <p class="product-name">Sony Bravia 50" 4K HDR Smart TV</p>      
+                     </div>      
+                     
+                <div class="card">         
+                  <span class="discount">60% off</span>         
+                  <img src="https://m.media-m-mart.com/images/I/714RT6UROuL._SX522_.jpg" alt="Mi 40 inch TV">         
+                  <p class="deal-tag">Value Deal</p>         
+                  <p class="price">₹18,999 <span class="old-price">₹46,999</span></p>        
+                   <p class="product-name">Mi 40" Android Smart TV (PatchWall UI)</p>       
+                </div>        
+                    
+              </div>   
+            </main>    
+            
+            <!-- ✅ SIXTH ROW (new products) -->   
+             <main>     
+              <div class="products">       
+                <div class="card">         
+                  <span class="discount">50% off</span>         
+                  <img src="https://m.media-m-mart.com/images/I/41dQR8nyEyL._SY300_SX300_QL70_FMwebp_.jpg" alt="Canon EOS 1500D">         
+                  <p class="deal-tag">Camera Deal</p>         
+                  <p class="price">₹29,999 <span class="old-price">₹59,999</span></p>         
+                  <p class="product-name">Canon EOS 1500D DSLR Camera (18-55mm Lens)</p>       
+                </div>        
+                <div class="card">        
+                   <span class="discount">22% off</span>    
+                        <img src="https://m.media-m-mart.com/images/I/41PZ9pvALuL._SY300_SX300_QL70_FMwebp_.jpg" alt="Sony ZV-E10">       
+                        <p class="deal-tag">Vlogging Offer</p>         
+                        <p class="price">₹58,999 <span class="old-price">₹74,999</span></p>         
+                        <p class="product-name">Sony ZV-E10 Mirrorless Camera (16-50mm Lens)</p>      
+                </div>        
+                <div class="card">         
+                  <span class="discount">35% off</span>         
+                  <img src="https://m.media-m-mart.com/images/I/61wsvCGXqnL._SX679_.jpg" alt="GoPro Hero 12">         
+                  <p class="deal-tag">Adventure Pick</p>        
+                   <p class="price">₹42,999 <span class="old-price">₹65,999</span></p>         
+                   <p class="product-name">GoPro Hero 12 Black Action Camera (Waterproof)</p>       
+                  </div>       
+                  
+                  <div class="card">         
+                    <span class="discount">28% off</span>         
+                    <img src="https://m.media-m-mart.com/images/I/41KXxatE9cL._SY300_SX300_QL70_FMwebp_.jpg" alt="DJI Osmo Mobile 6">         
+                    <p class="deal-tag">Gimbal Deal</p>         
+                    <p class="price">₹13,999 <span class="old-price">₹19,499</span></p>         
+                    <p class="product-name">DJI Osmo Mobile 6 Smartphone Gimbal</p>       
+                  </div>         
+                </div>   
+              </main>     
+  <script>
+    const slicer = document.getElementById('slicer');
+    const overlay = document.getElementById('overlay');
+    const filterBtn = document.getElementById('filterBtn');
+
+    filterBtn.addEventListener('click', () => {
+      slicer.classList.toggle('open');
+      overlay.classList.toggle('active');
+    });
+
+    overlay.addEventListener('click', () => {
+      slicer.classList.remove('open');
+      overlay.classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>

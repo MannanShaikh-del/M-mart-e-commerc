@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="toys.css">
+  <title>Toys Store</title>
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <div class="nav-logo border">
+      <div class="logo"></div>
+    </div>
+    <div class="nav-add border">
+      <p class="add-first">Deliver to</p>
+      <div class="add-icon">
+        <i class="fa-solid fa-location-dot"></i>
+        <p class="add-second">India</p>
+      </div>
+    </div>
+    <div class="nav-search">
+      <select class="search-select">
+        <option>All</option>
+      </select>
+      <input placeholder="Search M-Mart" class="Search-input">
+      <div class="Search-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </div>
+    <div class="nav-signin border">
+      <p><span>Hello, sign in</span></p>
+      <p class="nav-second">Account & Lists</p>
+    </div>
+    <div class="nav-return border">
+      <p><span>Returns</span></p>
+      <p class="nav-second">& Orders</p>
+    </div>
+    <div class="nav-cart border">
+      <i class="fa-solid fa-cart-shopping"></i>
+      Cart <span class="count">0</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-all border">
+      <i class="fa-solid fa-bars"></i>
+      All
+    </div>
+    <div class="panel-ops">
+       <a href="todays deal/todaysdeal.html"><button class="btn">Today's Deal</button></a>
+                <a href="Customer service.html"><button class="btn">Customer service</button></a>
+                <a href="gift card/giftcard.html"><button class="btn">Gift Card</button></a>
+                <a href="beauty/bestseller.html"><button class="btn">Best Seller</button></a>
+          
+    </div>
+    <div class="panel-deals border">
+      Shop Toys & Games
+    </div>
+  </div>
+</header>
+
+<!-- Shop Section -->
+<div class="shop-section">
+  <div class="box1 box">
+    <h2>Lego Classic Bricks</h2>
+    <div class="box-img" style="background-image: url('t1.jpg');"></div>
+    <p>Creative Building Set – 500 pcs</p>
+    <div class="Price">₹3,999/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box2 box">
+    <h2>Remote Control Car</h2>
+    <div class="box-img" style="background-image: url('t2.jpg');"></div>
+    <p>High-Speed Off-Road Racer</p>
+    <div class="Price">₹1,899/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box3 box">
+    <h2>Soft Teddy Bear</h2>
+    <div class="box-img" style="background-image: url('t8.jpg');"></div>
+    <p>Cuddly Plush Toy – 60 cm</p>
+    <div class="Price">₹799/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box4 box">
+    <h2>Barbie Doll Set</h2>
+    <div class="box-img" style="background-image: url('t3.jpg');"></div>
+    <p>Fashionista Doll with Accessories</p>
+    <div class="Price">₹1,499/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box1 box">
+    <h2>Hot Wheels Pack</h2>
+    <div class="box-img" style="background-image: url('t4.jpg');"></div>
+    <p>Die-Cast Cars – Set of 5</p>
+    <div class="Price">₹699/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box2 box">
+    <h2>Puzzle Game</h2>
+    <div class="box-img" style="background-image: url('t5.jpg');"></div>
+    <p>1000-Piece Jigsaw Puzzle</p>
+    <div class="Price">₹499/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box3 box">
+    <h2>Action Figure</h2>
+    <div class="box-img" style="background-image: url('t6.jpg');"></div>
+    <p>Superhero Collectible – 12 inch</p>
+    <div class="Price">₹1,199/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box4 box">
+    <h2>Mini Drone</h2>
+    <div class="box-img" style="background-image: url('t7.jpg');"></div>
+    <p>Foldable QuadCopter with Camera</p>
+    <div class="Price">₹4,299/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div id="cart-modal" class="hidden">
+  <h3>Items in Cart:</h3>
+  <ul id="cart-items"></ul>
+  <button onclick="closeCart()">Close</button>
+</div>
+
+<footer>
+  <div class="foot-panel1">Back to Top</div>
+  <div class="foot-panel2">
+    <ul>
+      <p>Get to Know Us</p>
+      <a>Careers</a>
+      <a>Blog</a>
+      <a>About M-Mart</a>
+      <a>Investor Relations</a>
+      <a>M-Mart Devices</a>
+      <a>M-Mart Science</a>
+    </ul>
+    <ul>
+      <p>Connect with Us</p>
+      <a>Facebook</a>
+      <a>Twitter</a>
+      <a>Instagram</a>
+    </ul>
+    <ul>
+      <p>Make Money with Us</p>
+      <a>Sell on M-Mart</a>
+      <a>Affiliate Program</a>
+      <a>Advertise Your Products</a>
+    </ul>
+  </div>
+  <div class="foot-panel3">
+    <div class="logo"></div>
+  </div>
+  <div class="foot-panel4">
+    <div class="pages">
+      <a>Conditions of Use</a>
+      <a>Privacy Notice</a>
+      <a>Your Ads Privacy Choices</a>
+    </div>
+    <div class="copyright">
+      © 1996-2025, M-Mart.com, Inc. or its affiliates
+    </div>
+  </div>
+</footer>
+
+<script src="clothes.js"></script>
+</body>
+</html>

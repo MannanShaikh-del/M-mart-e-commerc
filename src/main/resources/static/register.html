@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | M-Mart</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        .container{
+            width:380px;
+            background: rgba(255,255,255,0.15);
+            border-radius:20px;
+            padding:35px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            color:white;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .input-group{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-size:14px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+            font-size:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#ffd814;
+            color:black;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .link{
+            text-align:center;
+            margin-top:18px;
+            font-size:14px;
+        }
+
+        .link a{
+            color:#ffd814;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .message{
+            text-align:center;
+            margin-top:15px;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Create Account</h1>
+
+    <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Create password">
+    </div>
+
+    <button onclick="register()">Register</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="link">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<script>
+    async function register() {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const message = document.getElementById("message");
+
+        if (!email || !password) {
+            message.innerText = "Please fill all fields";
+            return;
+        }
+
+        try {
+            const response = await fetch("http://localhost:8080/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            if (response.ok) {
+                message.innerText = "Registration successful! Redirecting...";
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+            } else {
+                message.innerText = "Registration failed";
+            }
+
+        } catch (error) {
+            message.innerText = "Server error";
+        }
+    }
+</script>
+
+</body>
+</html>

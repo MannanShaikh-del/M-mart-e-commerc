@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    body {
+      font-family: "M-Mart Ember", Arial, sans-serif;
+      background-color: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #131921;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .cart-container {
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-header {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+      transition: background 0.2s;
+    }
+
+    .cart-item:hover {
+      background-color: #f9f9f9;
+    }
+
+    .cart-item .item-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-item .item-details h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .cart-item .item-details p {
+      color: #565959;
+      font-size: 14px;
+      margin: 4px 0 0;
+    }
+
+    .cart-item .price {
+      font-size: 18px;
+      color: #B12704;
+      font-weight: bold;
+    }
+
+    .cart-total {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .buttons {
+      text-align: right;
+      margin-top: 25px;
+    }
+
+    .btn {
+      background-color: #FFD814;
+      border: 1px solid #FCD200;
+      color: #111;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #F7CA00;
+    }
+
+    .btn-clear {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      margin-right: 10px;
+    }
+
+    .btn-clear:hover {
+      background-color: #c0392b;
+    }
+
+    @media (max-width: 600px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cart-item img {
+        width: 100%;
+        height: auto;
+      }
+
+      .cart-total, .buttons {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fa-solid fa-cart-shopping"></i> Your Shopping Cart</h1>
+    <a href="clothes.html">← Continue Shopping</a>
+  </header>
+
+  <div class="cart-container">
+    <div class="cart-header">
+      <h2>Items in Your Cart</h2>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total" id="cart-total"></div>
+
+    <div class="buttons">
+      <button class="btn btn-clear" id="clear-cart">Clear Cart</button>
+      <button class="btn" id="buy-btn">Proceed to Buy</button>
+    </div>
+  </div>
+
+  <script>
+
+  
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const cartList = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  const clearBtn = document.getElementById("clear-cart");
+
+  function renderCart() {
+    cartList.innerHTML = "";
+
+    if (cart.length === 0) {
+      cartList.innerHTML = "<h3>Your cart is empty</h3>";
+      cartTotal.innerHTML = "";
+      return;
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+      const div = document.createElement("div");
+      div.classList.add("cart-item");
+      div.innerHTML = `
+        <div class="item-info">
+          <div class="item-details">
+            <h3>${item.name}</h3>
+          </div>
+        </div>
+        <div class="price">₹${item.price}</div>
+      `;
+      cartList.appendChild(div);
+      total += item.price;
+    });
+
+    cartTotal.textContent = "Total: ₹" + total;
+  }
+
+  // Clear Cart Button
+  clearBtn.addEventListener("click", () => {
+    localStorage.removeItem("cart");
+    cart = [];
+    renderCart();
+  });
+
+  // First load
+  renderCart();
+
+document.getElementById("buy-btn").addEventListener("click", () => {
+    window.location.href = "bill.html";  // Open your bill page
+});
+
+</script>
+
+</body>
+</html>

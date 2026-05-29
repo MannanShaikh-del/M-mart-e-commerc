@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M-Mart Bestsellers</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f6f6f6;
+    }
+
+    header {
+      background-color: #232f3e;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 25px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 20px;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+    }
+
+    .sidebar {
+      width: 230px;
+      background-color: #fff;
+      border-right: 1px solid #ddd;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: visible;
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #232f3e;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      padding: 8px 0;
+      font-size: 14px;
+      color: #007185;
+      cursor: pointer;
+    }
+
+    .sidebar li:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 0 20px;
+    }
+
+    .category-section {
+      margin-bottom: 40px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .category-header h2 {
+      font-size: 18px;
+      color: #111;
+    }
+
+    .see-more {
+      color: #007185;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .product-slider {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+
+    .product-slider::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .product-slider::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 5px;
+    }
+
+    .product-card {
+      background-color: #fff;
+      flex: 0 0 24%;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      position: relative;
+      transition: transform 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+
+    .rank {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background-color: #ff9900;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 7px;
+      border-radius: 3px;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      color: #007185;
+      line-height: 1.3;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      text-decoration: underline;
+    }
+
+    .price {
+      color: #b12704;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .rating {
+      color: #f0c14b;
+      font-size: 12px;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      z-index: 5;
+    }
+
+    .arrow:hover {
+      background-color: #f3f3f3;
+    }
+
+    .left-arrow {
+      left: -10px;
+    }
+
+    .right-arrow {
+      right: -10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>M-Mart Bestsellers</h1>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Any Department</h2>
+      <ul>
+        <li>M-Mart Launchpad</li>
+        <li>M-Mart Renewed</li>
+        <li>Apps & Games</li>
+        <li>Baby Products</li>
+        <li>Bags, Wallets & Luggage</li>
+        <li>Beauty</li>
+        <li>Books</li>
+        <li>Clothing & Accessories</li>
+        <li>Electronics</li>
+        <li>Grocery & Gourmet Foods</li>
+        <li>Home & Kitchen</li>
+        <li>Jewellery</li>
+        <li>Music</li>
+      </ul>
+    </aside>
+
+    <section class="main-content">
+
+      <!-- Beauty Carousel -->
+      <div class="category-section">
+        <div class="category-header">
+          <h2>Bestsellers in Beauty</h2>
+          <span class="see-more">See More</span>
+        </div>
+        <button class="arrow left-arrow" onclick="scrollSlider(this, -1)">&#10094;</button>
+        <div class="product-slider">
+          <div class="product-card">
+            <span class="rank">#1</span>
+            <img src="b1.jpg.webp" alt="">
+            <p class="product-title">ThrivEco Color Protection Shampoo</p>
+            <p class="rating">⭐⭐⭐⭐ 11</p>
+            <p class="price">₹76.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#2</span>
+            <img src="b2.jpg" alt="">
+            <p class="product-title">Cetaphil Gentle Skin Cleanser</p>
+            <p class="rating">⭐⭐⭐⭐⭐ 36,176</p>
+            <p class="price">₹357.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#3</span>
+            <img src="soap2.jpg" alt="">
+            <p class="product-title">Ghar Soaps Sandalwood & Saffron</p>
+            <p class="rating">⭐⭐⭐⭐ 16,600</p>
+            <p class="price">₹399.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#3</span>
+            <img src="t3.jpg" alt="">
+            <p class="product-title">L'Oreal Paris Fresh Hyaluron Moisture</p>
+            <p class="rating">⭐⭐⭐⭐ 16,600</p>
+            <p class="price">₹399.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#3</span>
+            <img src="t4.webp" alt="">
+            <p class="product-title">L'Oreal Paris Casting Crème Gloss Hair Color</p>
+            <p class="rating">⭐⭐⭐⭐ 16,600</p>
+            <p class="price">₹399.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#3</span>
+            <img src="t5.webp" alt="">
+            <p class="product-title">NIVEA Nourishing Body Milk 600ml Body Lotion</p>
+            <p class="rating">⭐⭐⭐⭐ 16,600</p>
+            <p class="price">₹399.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#3</span>
+            <img src="t6.webp" alt="">
+            <p class="product-title">Bare Anatomy Anti Dandruff Shampoo</p>
+            <p class="rating">⭐⭐⭐⭐ 16,600</p>
+            <p class="price">₹399.00</p>
+          </div><div class="product-card">
+            <span class="rank">#3</span>
+            <img src="t7.webp" alt="">
+            <p class="product-title">Simple Kind To Skin Refreshing Facial Wash </p>
+            <p class="rating">⭐⭐⭐⭐ 16,600</p>
+            <p class="price">₹399.00</p>
+          </div>
+        </div>
+        <button class="arrow right-arrow" onclick="scrollSlider(this, 1)">&#10095;</button>
+      </div>
+
+      <!-- Bags Carousel -->
+      <div class="category-section">
+        <div class="category-header">
+          <h2>Bestsellers in Bags, Wallets & Luggage</h2>
+          <span class="see-more">See More</span>
+        </div>
+        <button class="arrow left-arrow" onclick="scrollSlider(this, -1)">&#10094;</button>
+        <div class="product-slider">
+          <div class="product-card">
+            <span class="rank">#1</span>
+            <img src="f1.jpg" alt="">
+            <p class="product-title">Safari Genius Alley Cabin Trolley Bag</p>
+            <p class="rating">⭐⭐⭐⭐⭐ 4,512</p>
+            <p class="price">₹2,499.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#2</span>
+            <img src="f2.webp" alt="">
+            <p class="product-title">KUKLAR Wash Bag Pouch for Travel Kit Toiletry Bag Cosmetic Bag Make Up Box</p>
+            <p class="rating">⭐⭐⭐⭐ 2,876</p>
+            <p class="price">₹1,899.00</p>
+          </div> 
+          <div class="product-card">
+            <span class="rank">#2</span>
+            <img src="f3.jpg" alt="">
+            <p class="product-title">Wazdorf Nylon 41 Liter Expandable Travel Bags for Women</p>
+            <p class="rating">⭐⭐⭐⭐ 2,876</p>
+            <p class="price">₹1,899.00</p>
+          </div>
+          <div class="product-card">
+            <span class="rank">#2</span>
+            <img src="f4.webp" alt="">
+            <p class="product-title">Skybags Casual Standard Backpack </p>
+            <p class="rating">⭐⭐⭐⭐ 2,876</p>
+            <p class="price">₹1,899.00</p>
+          </div><div class="product-card">
+            <span class="rank">#2</span>
+            <img src="f5.webp" alt="">
+            <p class="product-title">WildHorn Wildhorn India Brown Leather Men's Wallet </p>
+            <p class="rating">⭐⭐⭐⭐ 2,876</p>
+            <p class="price">₹1,899.00</p>
+          </div>
+
+        </div>
+        <button class="arrow right-arrow" onclick="scrollSlider(this, 1)">&#10095;</button>
+      </div>
+
+      <!-- Electronics Carousel -->
+<div class="category-section">
+  <div class="category-header">
+    <h2>Bestsellers in Electronics</h2>
+    <span class="see-more">See More</span>
+  </div>
+
+  <button class="arrow left-arrow" onclick="scrollSlider(this, -1)">&#10094;</button>
+  
+  <div class="product-slider">
+    <div class="product-card">
+      <span class="rank">#1</span>
+      <img src="g1.webp" alt="">
+      <p class="product-title">Redmi A4 5G (Sparkle Purple, 4GB RAM, 64GB Storage)</p>
+      <p class="rating">⭐⭐⭐⭐⭐ 25,412</p>
+      <p class="price">₹24,900.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#2</span>
+      <img src="g2.webp" alt="">
+      <p class="product-title">OnePlus Nord Buds 2r True Wireless in Ear Earbuds</p>
+      <p class="rating">⭐⭐⭐⭐⭐ 18,721</p>
+      <p class="price">₹29,990.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#3</span>
+      <img src="g3.webp" alt="">
+      <p class="product-title">Samsung Galaxy Watch 5</p>
+      <p class="rating">⭐⭐⭐⭐ 7,654</p>
+      <p class="price">₹19,999.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#4</span>
+      <img src="g4.webp" alt="">
+      <p class="product-title">OnePlus Bullets Wireless Z3 in Ear Neckband</p>
+      <p class="rating">⭐⭐⭐⭐ 7,654</p>
+      <p class="price">₹19,999.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#5</span>
+      <img src="g5.jpg" alt="">
+      <p class="product-title">Apple EarPods (USB-C)</p>
+      <p class="rating">⭐⭐⭐⭐ 7,654</p>
+      <p class="price">₹24,900.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#6</span>
+      <img src="g6.webp" alt="">
+      <p class="product-title">Ambrane Magsafe Wireless 10000mAh Fast Charging Power Bank</p>
+      <p class="rating">⭐⭐⭐⭐ 7,654</p>
+      <p class="price">₹19,999.00</p>
+    </div>
+  </div>
+
+  <button class="arrow right-arrow" onclick="scrollSlider(this, 1)">&#10095;</button>
+</div>
+
+<!-- Clothing & Accessories Carousel -->
+<div class="category-section">
+  <div class="category-header">
+    <h2>Bestsellers in Clothing & Accessories</h2>
+    <span class="see-more">See More</span>
+  </div>
+
+  <button class="arrow left-arrow" onclick="scrollSlider(this, -1)">&#10094;</button>
+
+  <div class="product-slider">
+    <div class="product-card">
+      <span class="rank">#1</span>
+      <img src="c1.jpg" alt="">
+      <p class="product-title">KLOSIA Women Embroidery Solid Anarkali Kurta</p>
+      <p class="rating">⭐⭐⭐⭐⭐ 12,345</p>
+      <p class="price">₹2,499.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#2</span>
+      <img src="c2.jpg" alt="">
+      <p class="product-title">Allen Solly Men's Cotton Regular Fit Polo T-Shirt</p>
+      <p class="rating">⭐⭐⭐⭐ 6,789</p>
+      <p class="price">₹899.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#3</span>
+      <img src="c3.jpg" alt="">
+      <p class="product-title">GoSriKi Women's Rayon Viscose Straight Bandhej Printed Kurta with Pant & Dupatta</p>
+      <p class="rating">⭐⭐⭐⭐⭐ 4,567</p>
+      <p class="price">₹3,199.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#4</span>
+      <img src="c4.jpg" alt="">
+      <p class="product-title">GoSriKi Women's Rayon Viscose Anarkali Printed Kurta with Palazzo & Dupatta</p>
+      <p class="rating">⭐⭐⭐⭐ 2,345</p>
+      <p class="price">₹2,299.00</p>
+    </div>
+    <div class="product-card">
+      <span class="rank">#5</span>
+      <img src="c5.jpg" alt="">
+      <p class="product-title">Alan Jones Clothing Women's Solid Zipper Hooded Sweatshirt</p>
+      <p class="rating">⭐⭐⭐⭐ 1,987</p>
+      <p class="price">₹1,799.00</p>
+    </div>
+  </div>
+
+  <button class="arrow right-arrow" onclick="scrollSlider(this, 1)">&#10095;</button>
+</div>
+
+        <button class="arrow right-arrow" onclick="scrollSlider(this, 1)">&#10095;</button>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+    function scrollSlider(button, direction) {
+      const slider = button.parentElement.querySelector('.product-slider');
+      const scrollAmount = slider.offsetWidth * 0.8;
+      slider.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

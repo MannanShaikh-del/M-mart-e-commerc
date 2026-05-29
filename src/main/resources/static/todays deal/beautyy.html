@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty & Personal Care Deals</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background-color: #232f3e;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    /* 4 cards per row */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease-in-out;
+      position: relative;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #b12704;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .deal-tag {
+      color: #b12704;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+      margin: 4px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
+    .product-name {
+      font-size: 16px;
+      color: #232f3e;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Beauty & Personal Care Deals</h1>
+    <a href="todaysdeal.html">← Back to Home</a>
+  </header>
+
+  <main>
+    <div class="products">
+
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/31WNQwIWiPL._SY300_SX300_QL70_FMwebp_.jpg" alt="Lipstick Set">
+        <p class="deal-tag">Hot Deal</p>
+        <p class="price">₹699 <span class="old-price">₹1,299</span></p>
+        <p class="product-name">Maybelline SuperStay Matte Ink Lipstick Set (3 Shades)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">30% off</span>
+        <img src="https://m.media-m-mart.com/images/I/319cGbkUHNL._SY300_SX300_QL70_FMwebp_.jpg" alt="Foundation">
+        <p class="deal-tag">Limited Time Offer</p>
+        <p class="price">₹899 <span class="old-price">₹1,299</span></p>
+        <p class="product-name">L'Oréal True Match Liquid Foundation (Natural Beige)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/41TKsp27ntL._SY300_SX300_QL70_FMwebp_.jpg" alt="Eyeshadow Palette">
+        <p class="deal-tag">Best Seller</p>
+        <p class="price">₹1,299 <span class="old-price">₹2,599</span></p>
+        <p class="product-name">Huda Beauty 18-Color Eyeshadow Palette</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">55% off</span>
+        <img src="https://m.media-m-mart.com/images/I/51YMk5LcMDL._SY300_SX300_QL70_FMwebp_.jpg" alt="Makeup Brushes">
+        <p class="deal-tag">Trending</p>
+        <p class="price">₹899 <span class="old-price">₹1,999</span></p>
+        <p class="product-name">Professional 12-Piece Makeup Brush Set</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">40% off</span>
+        <img src="https://m.media-m-mart.com/images/I/41y1sF9Q0-L._SY300_SX300_QL70_FMwebp_.jpg" alt="Face Serum">
+        <p class="deal-tag">Glow Deal</p>
+        <p class="price">₹749 <span class="old-price">₹1,249</span></p>
+        <p class="product-name">The Derma Co 10% Niacinamide Face Serum (30ml)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/31QjjddxuaL._SY300_SX300_QL70_FMwebp_.jpg" alt="Moisturizer">
+        <p class="deal-tag">New Arrival</p>
+        <p class="price">₹499 <span class="old-price">₹799</span></p>
+        <p class="product-name">Neutrogena Hydro Boost Water Gel</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/51gWvyVsdbL._SX522_.jpg" alt="Sunscreen">
+        <p class="deal-tag">Summer Essential</p>
+        <p class="price">₹349 <span class="old-price">₹699</span></p>
+        <p class="product-name">Lakme Sun Expert SPF 50 PA+++ Sunscreen Lotion</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">28% off</span>
+        <img src="https://m.media-m-mart.com/images/I/31v4HMXDe-L._SY300_SX300_QL70_FMwebp_.jpg" alt="Face Wash">
+        <p class="deal-tag">Customer Favorite</p>
+        <p class="price">₹249 <span class="old-price">₹349</span></p>
+        <p class="product-name">Mamaearth Ubtan Face Wash with Turmeric & Saffron</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/31HR5taNkBL._SX342_SY445_QL70_FMwebp_.jpg" alt="Perfume">
+        <p class="deal-tag">Luxury Deal</p>
+        <p class="price">₹1,999 <span class="old-price">₹3,999</span></p>
+        <p class="product-name">Calvin Klein Eternity Eau de Parfum (100ml)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/31+gtjHTMiL._SY445_SX342_QL70_FMwebp_.jpg" alt="Body Mist">
+        <p class="deal-tag">Refreshing Offer</p>
+        <p class="price">₹499 <span class="old-price">₹899</span></p>
+        <p class="product-name">Bath & Body Works Japanese Cherry Blossom Mist</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">40% off</span>
+        <img src="https://m.media-m-mart.com/images/I/31MmFX8vECL._SY300_SX300_QL70_FMwebp_.jpg" alt="Hair Serum">
+        <p class="deal-tag">Hair Saver</p>
+        <p class="price">₹699 <span class="old-price">₹1,199</span></p>
+        <p class="product-name">L'Oreal Paris Extraordinary Oil Hair Serum (100ml)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/51xBm6aTXqL._AC_UL480_FMwebp_QL65_.jpg" alt="Shampoo">
+        <p class="deal-tag">Bestseller</p>
+        <p class="price">₹499 <span class="old-price">₹769</span></p>
+        <p class="product-name">Head & Shoulders Smooth & Silky Shampoo (650ml)</p>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

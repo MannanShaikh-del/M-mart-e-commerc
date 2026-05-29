@@ -1,0 +1,193 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background-color: #e2e7e6;
+}
+
+/* NAVBAR */
+.navbar{
+    height: 70px;
+    width: 100%;
+    background-color: rgb(20, 33, 61);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+/* LOGO */
+.nav-logo{
+    width: 170px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+.logo{
+    background-image: url("m-mart.avif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 170px;
+    height: 50px;
+}
+
+/* ADDRESS */
+.nav-add{
+    flex-shrink: 0;
+}
+
+.add-first{
+    color: #cccccc;
+    font-size: 0.85rem;
+}
+
+.add-second{
+    font-size: 1rem;
+    margin-left: 3px;
+}
+
+.add-icon{
+    display: flex;
+    align-items: center;
+}
+
+/* SEARCH */
+.nav-search{
+    display: flex;
+    width: 700px;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-select{
+    width: 60px;
+    border: none;
+    background-color: #f3f3f3;
+    text-align: center;
+}
+
+#search{
+    width: 100%;
+    border: none;
+    padding-left: 10px;
+    font-size: 1rem;
+}
+
+.Search-icon{
+    width: 50px;
+    background-color: #febd68;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+/* SIGN IN */
+.nav-signin{
+   margin-left: 100px;
+}
+
+.dropdown-main{
+    background-color: rgb(20, 33, 61);
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+span{
+    font-size: 0.75rem;
+}
+
+.nav-second{
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* DROPDOWN */
+.dropdown-menu{
+    display: none;
+    position: absolute;
+    background: white;
+    color: black;
+    min-width: 250px;
+    padding: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    top: 45px;
+    right: 0;
+    z-index: 1000;
+}
+
+.nav-signin:hover .dropdown-menu{
+    display: block;
+}
+
+.signin{
+    background-color: #fdd616;
+    color: black;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* TEMP HIDE PANEL */
+.panel{
+    display: none;
+}
+
+/* HERO */
+.hero-section{
+    background-image: url("hero_image.jpg");
+    background-size: cover;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.hero-msg{
+    background-color: white;
+    color: black;
+    height: 40px;
+    width: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    font-size: 0.85rem;
+}
+
+.hero-msg a{
+    color: #007185;
+}
+
+/* SHOP SECTION */
+.shop-section{
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    background-color: #e2e7e6;
+    padding-bottom: 20px;
+}
+
+.box{
+    width: 23%;
+    height: 400px;
+    background: white;
+    margin-top: 15px;
+    padding: 20px 0 15px;
+}
+
+.box-img{
+    height: 300px;
+    background-size: cover;
+    margin: 1rem;
+}

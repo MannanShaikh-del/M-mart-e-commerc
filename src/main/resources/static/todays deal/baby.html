@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Care Deals</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background-color: #232f3e;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 25px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: transform 0.25s ease;
+      position: relative;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #b12704;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .deal-tag {
+      color: #b12704;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 5px 0 0 0;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #111;
+      margin: 2px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      color: #232f3e;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 900px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧸 Baby Care Deals</h1>
+    <a href="todaysdeal.html">← Back to Home</a>
+  </header>
+
+  <main>
+    <div class="products">
+
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61wSHmT86+L._AC_UL480_FMwebp_QL65_.jpg" alt="Diapers">
+        <p class="deal-tag">Best Seller</p>
+        <p class="price">₹899 <span class="old-price">₹1,399</span></p>
+        <p class="product-name">Pampers Premium Care Diapers (Large, 50 Count)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">30% off</span>
+        <img src="https://m.media-m-mart.com/images/I/81KiFSfU9gL._AC_UL480_FMwebp_QL65_.jpg" alt="Baby Wipes">
+        <p class="deal-tag">Limited Time Deal</p>
+        <p class="price">₹299 <span class="old-price">₹429</span></p>
+        <p class="product-name">Himalaya Gentle Baby Wipes (72 Sheets)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/51dHqdAlwGL._SX679_.jpg" alt="Baby Lotion">
+        <p class="deal-tag">Mom’s Choice</p>
+        <p class="price">₹349 <span class="old-price">₹649</span></p>
+        <p class="product-name">Johnson's Baby Lotion (500 ml)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/31tQ7oXkS-L._AC_SS250_.jpg" alt="Baby Oil">
+        <p class="deal-tag">Hot Deal</p>
+        <p class="price">₹199 <span class="old-price">₹399</span></p>
+        <p class="product-name">Mamaearth Nourishing Baby Massage Oil (100 ml)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">40% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61QLm2Qa8YL._AC_UL480_FMwebp_QL65_.jpg" alt="Feeding Bottle">
+        <p class="deal-tag">New Arrival</p>
+        <p class="price">₹499 <span class="old-price">₹849</span></p>
+        <p class="product-name">Philips Avent BPA-Free Feeding Bottle (260 ml)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">55% off</span>
+        <img src="https://images-eu.ssl-images-m-mart.com/images/I/71d49+EHbVL._AC_UL165_SR165,165_.jpg" alt="Baby Formula">
+        <p class="deal-tag">Popular Deal</p>
+        <p class="price">₹899 <span class="old-price">₹1,999</span></p>
+        <p class="product-name">Nestle NAN Pro Stage 2 Infant Formula (400 g)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">50% off</span>
+        <img src="https://m.media-m-mart.com/images/I/41qGBAkQbIL._AC_UL480_FMwebp_QL65_.jpg" alt="Baby Shampoo">
+        <p class="deal-tag">Bestseller</p>
+        <p class="price">₹299 <span class="old-price">₹599</span></p>
+        <p class="product-name">Sebamed Baby Wash Extra Soft (200 ml)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">60% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61CBt8wl6-L._AC_UL480_FMwebp_QL65_.jpg" alt="Baby Powder">
+        <p class="deal-tag">Trusted Brand</p>
+        <p class="price">₹199 <span class="old-price">₹499</span></p>
+        <p class="product-name">Himalaya Baby Powder (400 g)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">35% off</span>
+        <img src="https://m.media-m-mart.com/images/I/61fFXHif63L._AC_UL480_FMwebp_QL65_.jpg" alt="Baby Rattle Toy">
+        <p class="deal-tag">Adorable!</p>
+        <p class="price">₹299 <span class="old-price">₹459</span></p>
+        <p class="product-name">Fisher-Price Colorful Rattle Toy Set (Pack of 3)</p>
+      </div>
+
+      <div class="card">
+        <span class="discount">45% off</span>
+        <img src="https://m.media-m-mart.com/images/I/71Xkh8P2VnL._AC_UL480_FMwebp_QL65_.jpg" alt="Baby Blanket">
+        <p class="deal-tag">Warm & Soft</p>
+        <p class="price">₹699 <span class="old-price">₹1,299</span></p>
+        <p class="product-name">Mee Mee Cotton Baby Blanket (Blue Stars)</p>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

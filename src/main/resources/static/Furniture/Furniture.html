@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="furniture.css">
+  <title>Furniture</title>
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <div class="nav-logo border">
+      <div class="logo"></div>
+    </div>
+    <div class="nav-add border">
+      <p class="add-first">Deliver to</p>
+      <div class="add-icon">
+        <i class="fa-solid fa-location-dot"></i>
+        <p class="add-second">India</p>
+      </div>
+    </div>
+    <div class="nav-search">
+      <select class="search-select">
+        <option>All</option>
+      </select>
+      <input placeholder="Search M-Mart" class="Search-input">
+      <div class="Search-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </div>
+    <div class="nav-signin border">
+      <p><span>Hello, sign in</span></p>
+      <p class="nav-second">Account & Lists</p>
+    </div>
+    <div class="nav-return border">
+      <p><span>Returns</span></p>
+      <p class="nav-second">& Orders</p>
+    </div>
+    <div class="nav-cart border" onclick="showCart()">
+      <i class="fa-solid fa-cart-shopping"></i>
+      Cart <span class="count">0</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-all border"><i class="fa-solid fa-bars"></i> All</div>
+    <div class="panel-ops">
+      <a href="todays deal/todaysdeal.html"><button class="btn">Today's Deal</button></a>
+                <a href="Customer service.html"><button class="btn">Customer service</button></a>
+                <a href="gift card/giftcard.html"><button class="btn">Gift Card</button></a>
+                <a href="beauty/bestseller.html"><button class="btn">Best Seller</button></a>
+          
+    </div>
+    <div class="panel-deals border">Shop Deals in Furniture</div>
+  </div>
+</header>
+
+<!-- Shop Section -->
+<div class="shop-section">
+  <div class="box">
+    <h2>Wooden Sofa Set</h2>
+    <div class="box-img" style="background-image:url('wooden\ sofa\ set.jpg');"></div>
+    <p>Premium Solid Wood Sofa Set with Cushions, 3+1+1 Seater</p>
+    <div class="Price">₹25,000/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box">
+    <h2>Dining Table</h2>
+    <div class="box-img" style="background-image:url('dining\ table.jpg');"></div>
+    <p>6 Seater Sheesham Wood Dining Table with Chairs</p>
+    <div class="Price">₹18,500/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box">
+    <h2>King Size Bed</h2>
+    <div class="box-img" style="background-image:url('king\ size\ bed.jpg');"></div>
+    <p>King Size Solid Wood Bed with Storage</p>
+    <div class="Price">₹30,000/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box">
+    <h2>Sitting Stool</h2>
+    <div class="box-img" style="background-image:url('small\ chair.jpg');"></div>
+    <p>Sitting Stool for Living Room </p>
+    <div class="Price">₹3,500/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box">
+    <h2>Office Chair</h2>
+    <div class="box-img" style="background-image:url('office\ chair.jpg');"></div>
+    <p>Ergonomic Mesh Office Chair with Adjustable Height</p>
+    <div class="Price">₹4,500/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box">
+    <h2>Study Table</h2>
+    <div class="box-img" style="background-image:url('study\ table.jpg');"></div>
+    <p>Modern Wooden Study Table with Drawers</p>
+    <div class="Price">₹7,500/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box">
+    <h2>Recliner</h2>
+    <div class="box-img" style="background-image:url('recliner.jpg');"></div>
+    <p>The Sleep Company Luxe Motorised RRR Recliner</p>
+    <div class="Price">₹4,500/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+
+  <div class="box">
+    <h2>Arm chair</h2>
+    <div class="box-img" style="background-image:url('arm\ chair.jpg');"></div>
+    <p>Kingsman Furnitures ABEL Rattan Accent Arm Chair for Home </p>
+    <div class="Price">₹6,200/-</div>
+    <center><button class="add">Add to Cart</button></center>
+  </div>
+</div>
+
+
+
+<!-- Cart Modal -->
+<div id="cart-modal" class="hidden">
+  <h3>Items in Cart:</h3>
+  <ul id="cart-items"></ul>
+  <button onclick="closeCart()">Close</button>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="foot-panel1">Back to Top</div>
+  <div class="foot-panel2">
+    <ul>
+      <p>Get to Know Us</p>
+      <a>About M-Mart</a>
+      <a>Careers</a>
+      <a>Blog</a>
+    </ul>
+    <ul>
+      <p>Make Money with Us</p>
+      <a>Sell Products</a>
+      <a>Affiliate Program</a>
+    </ul>
+    <ul>
+      <p>Help</p>
+      <a>Customer Service</a>
+      <a>Returns</a>
+      <a>FAQ</a>
+    </ul>
+  </div>
+  <div class="foot-panel3"><div class="logo"></div></div>
+  <div class="foot-panel4">
+    <div class="pages">
+      <a>Conditions of Use</a>
+      <a>Privacy Notice</a>
+    </div>
+    <div class="copyright">© 2025, M-Mart.com, Inc. or its affiliates</div>
+  </div>
+</footer>
+
+<script src="clothes.js"></script>
+</body>
+</html>
